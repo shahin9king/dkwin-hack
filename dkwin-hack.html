@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>DKWIN HACK MOD</title>
+
+<style>
+  html, body { margin:0; padding:0; height:100%; width:100%; overflow:hidden; background-color: #000; }
+  
+  /* আইফ্রেম স্টাইল */
+  iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:none; z-index:1; background: #fff; }
+
+  /* ফ্লোটিং বক্স স্টাইল */
+  .box {
+    width: 120px; height: 100px; /* সাইজ একটু বাড়ানো হয়েছে */
+    background: linear-gradient(135deg, #0f0f1e, #1a1a2e);
+    border: 2px solid #00ffff;
+    border-radius: 16px;
+    box-shadow: 0 0 15px rgba(0,255,255,0.6), inset 0 0 15px rgba(0,255,255,0.2);
+    color: #00ffff;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    padding: 10px 5px;
+    
+    position: fixed; 
+    top: 60px; left: 50px; 
+    z-index: 9999;
+    
+    cursor: move;
+    user-select: none;
+    backdrop-filter: blur(8px);
+    animation: borderGlow 4s linear infinite;
+    
+    /* টাচ রেসপন্স ফিক্স */
+    touch-action: none; 
+  }
+
+  @keyframes borderGlow {
+    0%,100% { border-color: #00ffff; box-shadow: 0 0 15px rgba(0,255,255,0.6); }
+    50%     { border-color: #ff00ff; box-shadow: 0 0 25px rgba(255,0,255,0.9); }
+  }
+
+  @keyframes signalFlash {
+    0%   { transform: scale(1);   box-shadow: 0 0 15px rgba(0,255,255,0.6); }
+    20%  { transform: scale(1.15); box-shadow: 0 0 50px rgba(255,255,0,1), 0 0 80px rgba(255,0,255,1); }
+    100% { transform: scale(1);   box-shadow: 0 0 15px rgba(0,255,255,0.6); }
+  }
+
+  .title { font-size: 12px; font-weight: bold; background: linear-gradient(90deg, #00ffff, #ff00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 1px; margin-bottom: 5px; }
+  .time { font-size: 10px; color: #a0ffff; margin: 2px 0; }
+  .countdown { font-size: 16px; color: #ffff00; font-weight: bold; text-shadow: 0 0 8px #ffff00; margin: 5px 0; }
+  .signal { font-size: 22px; font-weight: bold; margin-top: 5px; color: #fff; text-shadow: 0 0 10px #00ff00; }
+
+  .flash-box { animation: signalFlash 0.5s ease-out; }
+
+  /* লগইন ইনপুট স্টাইল */
+  #loginPart input {
+    width: 80px; padding: 5px; background: rgba(0,0,0,0.6); border: 1px solid #00ffff;
+    border-radius: 6px; color: #00ffff; font-size: 12px; text-align: center; margin: 5px 0; outline: none;
+  }
+  #loginPart button {
+    padding: 5px 15px; background: linear-gradient(45deg, #00ffff, #00ffaa);
+    color: #000; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;
+    box-shadow: 0 0 10px #00ffff; font-size: 12px;
+  }
+  #wrong { color: #ff0055; font-size: 10px; margin-top: 5px; display: none; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<!-- Iframe লিংকটি HTTPS করা হয়েছে যাতে GitHub-এ কাজ করে -->
+<!-- যদি গেম সাইট লোড না হয়, তবে সাইটটি iframe ব্লক করেছে -->
+<iframe src="https://sikkimgame2.us.cc/" id="gameFrame"></iframe>
+
+<div class="box" id="signalBox">
+  
+  <!-- লগইন অংশ -->
+  <div id="loginPart">
+    <div class="title">SYSTEM LOGIN</div>
+    <input type="text" id="passInput" placeholder="Password" autocomplete="off">
+    <br>
+    <button onclick="checkPassword()">ENTER</button>
+    <div id="wrong">WRONG PASSWORD</div>
+  </div>
+  
+  <!-- হ্যাক মড অংশ -->
+  <div id="signalPart" style="display:none;">
+    <div class="title">DKWIN MOD V2</div>
+    <div class="time" id="currentTime">--:--:--</div>
+    <div class="countdown">Time: <span id="countdown">30</span>s</div>
+    <div class="signal" id="predicted">WAIT</div>
+  </div>
+
+</div>
+
+<script>
+    /* === উন্নত ড্র্যাগ লজিক === */
+    const box = document.getElementById('signalBox');
+    let isDragging = false;
+    let startX, startY, initialLeft, initialTop;
+
+    function dragStart(e) {
+        if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON') return;
+        isDragging = true;
+        let clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        let clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+        startX = clientX;
+        startY = clientY;
+        initialLeft = box.offsetLeft;
+        initialTop = box.offsetTop;
+    }
+
+    function dragMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        let clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+        let clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+        let dx = clientX - startX;
+        let dy = clientY - startY;
+        box.style.left = (initialLeft + dx) + "px";
+        box.style.top = (initialTop + dy) + "px";
+    }
+
+    function dragEnd() { isDragging = false; }
+
+    box.addEventListener('mousedown', dragStart);
+    box.addEventListener('touchstart', dragStart, {passive: false});
+    document.addEventListener('mousemove', dragMove);
+    document.addEventListener('touchmove', dragMove, {passive: false});
+    document.addEventListener('mouseup', dragEnd);
+    document.addEventListener('touchend', dragEnd);
+
+    /* === মেইন লজিক === */
+    function checkPassword() {
+        var pass = document.getElementById('passInput').value;
+        // পাসওয়ার্ড কেস সেনসিটিভ যাতে না হয়
+        if (pass.toLowerCase() === 'dkwin999') {
+            document.getElementById('loginPart').style.display = 'none';
+            document.getElementById('signalPart').style.display = 'block';
+            startSystem(); 
+        } else {
+            document.getElementById('wrong').style.display = 'block';
+        }
+    }
+
+    function startSystem() {
+        setInterval(() => {
+            let d = new Date();
+            document.getElementById('currentTime').innerText = d.toLocaleTimeString('en-US', {hour12: false});
+        }, 1000);
+
+        let count = 30;
+        const results = ["BIG", "SMALL", "BIG", "SMALL", "BIG"]; // র‍্যান্ডম রেজাল্ট
+        
+        setInterval(() => {
+            count--;
+            document.getElementById('countdown').innerText = count;
+            
+            if(count <= 0) {
+                count = 30;
+                // নতুন সিগন্যাল জেনারেট
+                let randomSignal = results[Math.floor(Math.random() * results.length)];
+                let predBox = document.getElementById('predicted');
+                
+                predBox.innerText = randomSignal;
+                
+                // ফ্ল্যাশ ইফেক্ট
+                box.classList.remove('flash-box');
+                void box.offsetWidth; // রিফ্লো ট্রিগার
+                box.classList.add('flash-box');
+            }
+        }, 1000);
+    }
+</script>
+
+</body>
+</html>
